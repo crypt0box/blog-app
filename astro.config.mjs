@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
@@ -18,20 +19,20 @@ import remarkContainerDirectives from "./src/plugins/remarkMessage";
 export default defineConfig({
   site: "https://cryptoboxme.com",
   integrations: [
-    // Astro 6.4以降、@astrojs/mdx 5系には既定値が渡らず、明示しないと表や自動リンクが無効になる
-    mdx({ gfm: true }),
+    mdx(),
     sitemap(),
     react(),
     icon(),
     editor(),
   ],
+  // 既定の"jsx"はインライン要素の間の空白を消すため、従来の挙動を保つ
+  compressHTML: true,
   markdown: {
-    remarkPlugins: [remarkDirective, remarkContainerDirectives, remarkEmbed],
+    processor: unified({
+      remarkPlugins: [remarkDirective, remarkContainerDirectives, remarkEmbed],
+    }),
   },
   vite: {
     plugins: [tailwindcss()],
-  },
-  experimental: {
-    rustCompiler: true,
   },
 });
