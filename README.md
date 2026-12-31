@@ -1,3 +1,13 @@
+# blog-app
+
+## 記事を書く
+
+`pnpm dev` を起動して http://localhost:4321/editor を開く。
+
+- 記事は `src/content/blog/<slug>.mdx`、画像は `src/assets/<slug>/` に保存される
+- URLだけの行は、公開時にYouTubeの埋め込みかリンクカードになる
+- エディターは開発サーバー専用で、ビルド結果には含まれない
+
 # Astro Starter Kit: Blog
 
 ```sh
