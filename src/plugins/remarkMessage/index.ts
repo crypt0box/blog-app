@@ -42,7 +42,7 @@ export default function remarkContainerDirectives() {
   return (tree: Root) => {
     visit(tree, "containerDirective", (node) => {
       if (node.type === "containerDirective" && node.name === "message") {
-        const children = (node.children[0] as any).children.map(convertNode);
+        const children = ((node.children[0] as any)?.children ?? []).map(convertNode);
 
         node.data = {
           hName: "aside",
