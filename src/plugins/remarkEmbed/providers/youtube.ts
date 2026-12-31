@@ -39,7 +39,7 @@ function buildEmbedNode(videoId: string): RootContent {
     data: {
       hName: "div",
       hProperties: {
-        className: "relative w-full my-4",
+        className: "relative w-full my-4".split(" "),
         style: "aspect-ratio: 16 / 9;",
       },
       hChildren: [
@@ -54,7 +54,7 @@ function buildEmbedNode(videoId: string): RootContent {
               "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
             referrerPolicy: "strict-origin-when-cross-origin",
             allowFullScreen: true,
-            className: "absolute inset-0 w-full h-full rounded-md",
+            className: "absolute inset-0 w-full h-full rounded-md".split(" "),
           },
           children: [],
         },

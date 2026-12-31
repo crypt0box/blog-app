@@ -22,7 +22,7 @@ function buildCardNode(url: URL, cardId: string): RootContent {
     data: {
       hName: "div",
       hProperties: {
-        className: "not-prose my-4",
+        className: "not-prose my-4".split(" "),
       },
       hChildren: [
         {
@@ -33,7 +33,7 @@ function buildCardNode(url: URL, cardId: string): RootContent {
             id: cardId,
             "data-content": url.href,
             title: `Link preview: ${url.hostname}`,
-            className: "w-full rounded-md",
+            className: "w-full rounded-md".split(" "),
             frameBorder: "0",
             height: "160",
             scrolling: "no",

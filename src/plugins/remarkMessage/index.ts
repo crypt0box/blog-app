@@ -42,31 +42,39 @@ export default function remarkContainerDirectives() {
   return (tree: Root) => {
     visit(tree, "containerDirective", (node) => {
       if (node.type === "containerDirective" && node.name === "message") {
-        const children = ((node.children[0] as any)?.children ?? []).map(convertNode);
+        const children = ((node.children[0] as any)?.children ?? []).map(
+          convertNode,
+        );
 
         node.data = {
           hName: "aside",
           hProperties: {
-            className: "flex items-start p-4 bg-amber-100 text-white rounded-md",
+            className:
+              "flex items-start p-4 bg-amber-100 text-white rounded-md".split(
+                " ",
+              ),
           },
           hChildren: [
             {
               type: "element",
               tagName: "span",
               properties: {
-                className: "min-w-8 min-h-8 mr-2 text-center bg-amber-400 rounded-full",
+                className:
+                  "min-w-8 min-h-8 mr-2 text-center bg-amber-400 rounded-full".split(
+                    " ",
+                  ),
               },
               children: [{ type: "text", value: "!" }],
             },
             {
               type: "element",
               tagName: "div",
-              properties: { className: "" },
+              properties: { className: [] },
               children: [
                 {
                   type: "element",
                   tagName: "p",
-                  properties: { className: "m-0 text-gray-700" },
+                  properties: { className: "m-0 text-gray-700".split(" ") },
                   children: children,
                 },
               ],

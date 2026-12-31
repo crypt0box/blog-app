@@ -17,7 +17,14 @@ import remarkContainerDirectives from "./src/plugins/remarkMessage";
 // https://astro.build/config
 export default defineConfig({
   site: "https://cryptoboxme.com",
-  integrations: [mdx(), sitemap(), react(), icon(), editor()],
+  integrations: [
+    // Astro 6.4以降、@astrojs/mdx 5系には既定値が渡らず、明示しないと表や自動リンクが無効になる
+    mdx({ gfm: true }),
+    sitemap(),
+    react(),
+    icon(),
+    editor(),
+  ],
   markdown: {
     remarkPlugins: [remarkDirective, remarkContainerDirectives, remarkEmbed],
   },
