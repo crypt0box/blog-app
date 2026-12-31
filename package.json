@@ -36,7 +36,7 @@
     "@twemoji/api": "^15.1.0",
     "@twemoji/parser": "^15.1.1",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "lefthook": "^1.13.6",
